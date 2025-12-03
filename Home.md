@@ -2,18 +2,16 @@ _Parametric Rack Cage Generator Wiki - Home_
 
 ---
 
-# Parametric Rack Cage Generator Wiki
-
 Contents
 
 [Features](Features)  
-Version/Revision History  
-Screenshots & Pictures  
-Configuration Options  
-Best Usage & Printing Practices  
-FAQ  
-Credits  
-License
+[Version/Revision History]()  
+[Screenshots & Pictures]()  
+[Configuration Options]()  
+[Best Usage & Printing Practices]()  
+[FAQ]()  
+[Credits]()  
+[License]()
 
 ---
 
