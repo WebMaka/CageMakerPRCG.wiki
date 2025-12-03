@@ -6,7 +6,7 @@ _Parametric Rack Cage Generator Wiki - Home_
 
 Contents
 
-Features  
+[Features](Features)  
 Version/Revision History  
 Screenshots & Pictures  
 Configuration Options  
