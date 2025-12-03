@@ -2,10 +2,6 @@ _[Back to Parametric Rack Cage Generator Wiki - Home](Home)_
 
 ---
 
-# Features
-
----
-
 * Generates a front-loaded (read: device is slotted in from the front) corner-cage support structure for any device by its dimensions plus a clearance value (default is 1mm), and creates a faceplate for a standard 6"/10"/19" rack that is set up to comply with EIA-310 standards. Triple-hole per 1.75"/44.45mm "unit" of height, slotted, sized for #10/M5 screws.
 * Height is automatically scaled in multiples of rack units to suit the dimensions of the device plus the support structure to hold it (which adds 20mm in all axes to the device's dimensions). So, anything shorter than 24mm will be 1U, 25-68mm tall will be 2U, and so on.
 * Width is also automatically scaled if the device plus support structure won't fit within the desired rack width minus the rack-rail clearance space of at least 15.875mm or 5/8" on each side. So, the hard cap on widths for a 6" rack is 120mm and 10" rack is 220mm.
