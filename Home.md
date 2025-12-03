@@ -5,10 +5,10 @@ _Parametric Rack Cage Generator Wiki - Home_
 Contents
 
 [Features](Features)  
-[Version/Revision History](History)  
-[Screenshots & Pictures](Screenshots)  
-[Configuration Options](ConfigOptions)  
-[Best Usage & Printing Practices](BestPractices)  
+[Version/Revision History](Version and Revision History)  
+[Screenshots and Pictures](Screenshots and Pictures)  
+[Configuration Options](Configuration Options)  
+[Best Usage and Printing Practices](Best Usage and Printing Practices)  
 [FAQ](FAQ)  
 [Credits](Credits)  
 [License](License)
