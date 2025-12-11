@@ -4,7 +4,7 @@ _[Back to Parametric Rack Cage Generator Wiki - Home](Home)_
 
 _**Configuration Options**_
 
-The PRCG script has a veritable boatload of options for generating useful rack cages. This page explains each of them in detail, and where possible, includes pictures to show 
+The PRCG script has a veritable boatload of options for generating useful rack cages. This page explains each of them in detail, and where possible, includes pictures to show the results of enabling or tweaking it.
 
 The script includes a number of safeguards to make it harder to accidentally create a cage that cannot fit into a rack that reasonably follows the EIA-310 standard for 19" racks, which are also very popular dimensional requirements for 6" microracks and 10" miniracks. If setting an option would result in a cage that "breaks" fitment rules, the script will display a warning in the render preview and send text detailing the issue into the console.  
 <img width="471" height="576" src="https://github.com/user-attachments/assets/e73ff78e-dceb-48ce-9aad-1184787a5953" />
