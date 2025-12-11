@@ -4,10 +4,14 @@ _[Back to Parametric Rack Cage Generator Wiki - Home](Home)_
 
 _**Configuration Options**_
 
-An item-by-item breakdown of each of the script's configuration options is coming soon! Until then, this wiki page serves as a placeholder.
+The PRCG script has a veritable boatload of options for generating useful rack cages. This page explains each of them in detail, and where possible, includes pictures to show 
 
+The script includes a number of safeguards to make it harder to accidentally create a cage that cannot fit into a rack that reasonably follows the EIA-310 standard for 19" racks, which are also very popular dimensional requirements for 6" microracks and 10" miniracks. If setting an option would result in a cage that "breaks" fitment rules, the script will display a warning in the render preview and send text detailing the issue into the console.  
+<img width="471" height="576" src="https://github.com/user-attachments/assets/e73ff78e-dceb-48ce-9aad-1184787a5953" />
 
-<img width="415" height="1424" align="left" src="https://github.com/user-attachments/assets/d44cf83b-a0f8-4ac8-90a0-7db50605c0f3" />
+The typical dimensional, fitment, and sizing rules this script follows are summed up here:
+<img width="960" height="408" src="https://github.com/user-attachments/assets/f6e1ab54-6d89-4496-96df-bff2017f73a4" />
+
 
 ### Target Device Dimensions
 
