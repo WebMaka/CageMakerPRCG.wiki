@@ -17,6 +17,8 @@ These settings determine the size of the cage the script creates, and should be 
 
 **device height** :: The height (top-to-bottom) of the device, in mm. This should EXclude any plastic or rubber feet on the bottom of the device, which should be removed.
 
+**device clearance** :: This setting adds a small amount of clearance (1mm by default) to the above measurements so as to make the resulting cage a slip-fit without being too tight to allow inserting the device. 
+
 ### Rack Settings
 
 This setting tells the script what rack it should generate cages to fit, when possible.
