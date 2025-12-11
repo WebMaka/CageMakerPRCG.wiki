@@ -43,7 +43,7 @@ IMPORTANT: The script enforces clearance reservations for mounting, which for EI
 
 **extra support** :: This setting enables the addition of an extra set of support ribs on the top and bottom of the cage, reinforcing it for heavier devices or devices that might cause cantilevering issues due to excessive depth relative to its other dimensions.
 
-**split cage into two halves** :: This setting instructs the script to split the completed cage into two pieces and add tabs and corresponding slots to enable bolting the pieces together. Note that the split will happen at the center of the cage proper, even if its offset value ha been changed and the cage os off-center relative to the faceplate, and if the **extra support* option is enabled the split will also be along the center of those extra support structures. This allows printing cages on 3D printers with smaller build volumes - a 2U tall, 200mm deep, full-width cage for a 10" rack can be printed within a build volume of 220mm.
+**split cage into two halves** :: This setting instructs the script to split the completed cage into two pieces and add tabs and corresponding slots to enable bolting the pieces together. Note that the split will happen at the center of the cage proper, even if its offset value ha been changed and the cage os off-center relative to the faceplate, and if the **extra support** option is enabled the split will also be along the center of those extra support structures. This allows printing cages on 3D printers with smaller build volumes - a 2U tall, 200mm deep, full-width cage for a 10" rack can be printed within a build volume of 220mm.
 
 IMPORTANT: Make sure to change the **tap or heat set holes** setting to select the fasteners to use to bolt these together.
 
