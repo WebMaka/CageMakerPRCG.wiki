@@ -15,7 +15,7 @@ The typical dimensional, fitment, and sizing rules this script follows are summe
 
 ### Target Device Dimensions
 
-These settings determine the size of the cage the script creates, and should be the dimensions of the device to be caged.
+These settings determine the size of the cage the script creates, and should be set to the dimensions of the device to be caged.
 
 **device depth** :: The depth (front-to-back) of the device, in mm.
 
@@ -23,26 +23,27 @@ These settings determine the size of the cage the script creates, and should be 
 
 **device height** :: The height (top-to-bottom) of the device, in mm. This should EXclude any plastic or rubber feet on the bottom of the device, which should be removed.
 
-**device clearance** :: This setting adds a small amount of clearance (1mm by default) to the above measurements so as to make the resulting cage a slip-fit without being too tight to allow inserting the device. This permits adding a little compensation for slight deviations in accuracy in the 3D printer.
+**device clearance** :: This setting adds a small amount of clearance (1mm by default) to the above measurements so as to make the resulting cage a slip-fit without being too tight to allow inserting the device. This permits adding a little compensation for slight deviations in dimensional accuracy in the 3D printer.
 
 ### Rack Settings
 
 This setting tells the script what rack it should generate cages to fit, when possible.
 
 **rack cage width** :: This determines the target size of the rack into which the cage is to be mounted. 6", 10", and 19" will generate full width cages, 5" is a half-width cage for 10" racks, 6.33" is a third-width cage for 19" racks, and 9.5" is a half-width cage for 19" racks. Half- and third-width cages will automatically include right-angle ears on one or both sides to allow partial-width cages to be bolted together to become a single unit the full width of the rack, so make sure to change the **tap or heat set holes** setting to select the fasteners to use to bolt these together.
+<img width="942" height="307" src="https://github.com/user-attachments/assets/30e599c2-2214-42df-8c04-e141a8aec3f7" />
 
-IMPORTANT: The script will automatically scale this setting to accommodate a device that is too large to fit within the selected size, and will display a warning message in the console if this is the case. Be aware that the support structure to hold the device will add 20mm to its dimensions, so a 120mm side device that's 35mm tall will require 140mm of width and 55mm of height to safely enclose, so be sure to compensate for the extra size requirement when planning on rack-mounting devices.
+IMPORTANT: The script will automatically scale this setting to accommodate a device that is too large to fit within the selected size, and will display a warning message in the console if this is the case. Be aware that the support structure to hold the device will add 16-20mm to its dimensions depending on the current **heavy device** setting, so a 120mm side device that's 35mm tall will require 136-140mm of width and 51-55mm of height to safely enclose, so be sure to compensate for the extra size requirements when planning on rack-mounting devices.
 
 ### Cage Options
 
-**show ruler** :: This setting will enable or disable the display of a measured ruler (graduated in millimeters) that will help in determining offsets for the cage proper, which by default is both vertically and horizontally centered within the rack space but can be moved to either side without changing its internal dimensions. This ruler is only visible when previewing the rack cage - it is automatically removed when rendering the cage to create a 3D-printable object.
+**show ruler** :: This setting will enable or disable the display of a measured ruler (graduated in millimeters) that will help in determining offsets for the cage proper, which by default is both vertically and horizontally centered within the rack space but can be moved to either side without changing its internal dimensions. This ruler is only visible when previewing the rack cage - it is automatically removed when viewing a split cage or rendering the cage to create a 3D-printable object.
 <img width="754" height="367" src="https://github.com/user-attachments/assets/9137ff36-bb18-4add-82e0-d07248db9d7a" />
 
-**tap or heat set holes** :: This setting determines the sizes of holes the script creates for bolting partial-widths or split cages together. By default, the setting is 5.25mm, which is a close-tolerance clearance fit for M5. When choosing hardware for bolt-together half- and third-width cages, it's a good idea to select the desired bolt size's clearance fit for one side and the corresponding bolt size's tapping or heat-set insert diameter for the other side. When selecting hardware for split cages, the script will automatically apply the close-tolerance clearance size to the tabs that bolt the cage halves together and use this setting for the groove side.
+**tap or heat set holes** :: This setting determines the sizes of holes the script creates for bolting partial-widths or split cages together. By default, the setting is 5.25mm, which is a close-tolerance clearance fit for M5. When choosing hardware for bolt-together half- and third-width cages, it's a good idea to select the desired bolt size's clearance fit for one side and the corresponding bolt size's tapping or heat-set insert diameter for the other side. When selecting hardware for split cages, the script will automatically apply the close-tolerance clearance size to the tabs that bolt the cage halves together and use this setting for the tab-slot side.
 
 IMPORTANT: Ensure the proper hardware is selected before rendering the completed cage object! If this is properly configured, holes for hardware should need minimal or no chasing with a drill except in cases where the hole in the printed cage isn't adequately round because of how 3D printers handle holes on the same plane as the build plate.
 
-**cage offset** :: This setting "scoots" the cage proper to one side of the faceplate. A ZERO value places the cage at the dead center, both vertically and horizontally, positive values move it to one side, and negative to the other.  
+**cage offset** :: This setting "scoots" the cage proper to one side of the faceplate. A ZERO value places the cage at the dead center both vertically and horizontally, positive values move it to one side, and negative to the other.  
 <img width="941" height="304" src="https://github.com/user-attachments/assets/978bce45-9d00-49b6-a5ef-f2a3dd07a353" />
 
 IMPORTANT: The script enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at center and display a warning message.
