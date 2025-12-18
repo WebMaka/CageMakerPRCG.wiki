@@ -6,11 +6,12 @@ _**Configuration Options**_
 
 The PRCG script has a veritable boatload of options for generating useful rack cages. This page explains each of them in detail, and where possible, includes pictures to show the results of enabling or tweaking them.
 
-The script includes a number of safeguards to make it harder to accidentally create a cage that cannot fit into a rack that reasonably follows the EIA-310 standard for 19" racks, which are also very popular dimensional requirements for 6" microracks and 10" miniracks. If setting an option would result in a cage that "breaks" fitment rules, the script will display a warning in the render preview and send text detailing the issue into the console.  
+The script includes a number of safeguards to make it harder to accidentally create a cage that cannot fit into a rack that reasonably follows the EIA-310 standard for 19" racks, which are also very popular dimensional requirements for 6" and 7" microracks as well as 10" miniracks. If setting an option would result in a cage that "breaks" fitment rules, the script will display a warning in the render preview and send text detailing the issue into the console.  
 <img width="471" height="576" src="https://github.com/user-attachments/assets/e73ff78e-dceb-48ce-9aad-1184787a5953" />
 
 The typical dimensional, fitment, and sizing rules this script follows are summed up here:
 <img width="960" height="408" src="https://github.com/user-attachments/assets/f6e1ab54-6d89-4496-96df-bff2017f73a4" />
+Dimensions for 6"/7" racks follow those for 10", with the obvious reduction of overall outer width.
 
 
 ### Target Device Dimensions
@@ -24,6 +25,8 @@ These settings determine the size of the cage the script creates, and should be 
 **device height** :: The height (top-to-bottom) of the device, in mm. This should EXclude any plastic or rubber feet on the bottom of the device, which should be removed.
 
 **device clearance** :: This setting adds a small amount of clearance (1mm by default) to the above measurements so as to make the resulting cage a slip-fit without being too tight to allow inserting the device. This permits adding a little compensation for slight deviations in dimensional accuracy in the 3D printer.
+
+IMPORTANT: Please be aware that the script will automatically adjust final cage sizes to accommodate the size of the device to be caged. Height is automatically scaled by rack "units," where each "unit" of height is 1.75" or 44.45mm. (Enabling the **allow half heights** option will change the height scaling to instead be multiples of 7/8" or 22.225mm.) Width is also adjusted where necessary, and especially so for half- and third-width cages - if a device is too wide to fit in a third-cage the script will try half-width then full-width, and if a device is too wide to fit into a half-width cage the script will switch to full-width. Really wide devices will be pushed over to the 19" size.
 
 ### Rack Settings
 
@@ -82,6 +85,7 @@ These settings add new ports, connectors, or mounting points to the faceplate.
 As of this version, the following options are available:
 * A single Keystone module receptacle;
 * Two Keystone module receptacles, side-by-side;
+* Three Keystone module receptacles, side-by-side;
 * One 30mm case fan;
 * One 40mm case fan;
 * One 60mm case fan (requires at least 2U of height);
