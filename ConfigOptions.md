@@ -62,9 +62,16 @@ IMPORTANT: The script enforces clearance reservations for mounting, which for EI
 **extra support** :: This setting enables the addition of an extra set of support ribs on the top and bottom of the cage, reinforcing it for heavier devices or devices that might cause cantilevering issues due to excessive depth relative to its other dimensions.  
 <img width="625" height="299" src="https://github.com/user-attachments/assets/be181a16-91f4-4bf0-95b0-04449a6d77d7" />
 
+**reinforce faceplate** :: This setting enables the addition of right-angle reinforcing ribs along the top and bottom of the back side of the faceplate, above and below the cage. This stiffens the faceplate against rotational forces from the cantilevering effect of suspending a weight out from a flat plane. When the cage is a partial width, the ribs will extend from the folded ears to form a box-like structure.  
+<img width="625" height="282" src="https://github.com/user-attachments/assets/9cd39164-ec6e-46c5-bf79-8e6d7d4d09cb" />
+
+IMPORTANT: While the script does automatically position the reinforcing ribs to clear rack rails and avoid hardware on bolt-together ears on partial-width cages, there may be interference issues that require some modifications.
+
 **split cage into two halves** :: This setting instructs the script to split the completed cage into two pieces and add tabs and corresponding slots to enable bolting the pieces together. Note that the split will happen at the center of the cage proper, even if its offset value has been changed and the cage is off-center relative to the faceplate, and if the **extra support** option is enabled the split will also be along the center of those extra support structures. This allows printing cages on 3D printers with smaller build volumes - a 2U tall, 200mm deep, full-width cage for a 10" rack can be printed within a build volume of 220mm.  
 <img width="625" height="300" src="https://github.com/user-attachments/assets/4312ec76-6f31-4924-b0d3-f778097efe29" />  
 This option pairs very well with **add alignment pin holes** as well as **extra support**.
+
+IMPORTANT: This is a tab-fits-into-slot style arrangement, and while the tabs are slightly undersized so as to fit into the corresponding slots, some modifications such as sanding may be required.
 
 IMPORTANT: Make sure to change the **tap or heat set holes** setting to select the fasteners to use to bolt these together. If a tapped or heat-set hole size is selected, it will be used for the holes in the slots into which the tabs fit, but the holes in the tabs will be whatever the close-fit clearance size is for the selected fastener's thread size. For example, if "M5 tapped (4.4mm hole)" is selected, the slot holes will be that size and the corresponding tab holes will automatically be set to "M5 clearance (5.25mm hole)". Selecting a clearance hole size will use that hole size for both tabs and slots.
 
