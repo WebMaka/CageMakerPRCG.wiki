@@ -37,6 +37,9 @@ This setting tells the script what rack it should generate cages to fit, when po
 
 IMPORTANT: The script will automatically scale this setting to accommodate a device that is too large to fit within the selected size, and will display a warning message in the console if this is the case. Be aware that the support structure to hold the device will add 16-20mm to its dimensions depending on the current **heavy device** setting, so a 120mm side device that's 35mm tall will require 136-140mm of width and 51-55mm of height to safely enclose, so be sure to compensate for the extra size requirements when planning on rack-mounting devices.
 
+**allow half heights** :: This setting will instruct the script to allow half-unit-height (0.5U or 7/8" or 22.225mm) multiples for cage heights instead of insisting on full units. This can make more compact racks, especially for mini (10") and micro (6") rack setups where the equipment in the rack is generally significantly smaller than typical equipment in a 19" rack. This makes completed cages asymmetrical vertically, however, but two half-unit-multiple cages can be mounted one above the other by flipping one of the two.  
+<img width="628" height="298" src="https://github.com/user-attachments/assets/6ba8ab67-4908-4c64-9ac4-8358c6be861d" />
+
 ### Cage Options
 
 **show ruler** :: This setting will enable or disable the display of a measured ruler (graduated in millimeters) that will help in determining offsets for the cage proper, which by default is both vertically and horizontally centered within the rack space but can be moved to either side without changing its internal dimensions. This ruler is only visible when previewing the rack cage - it is automatically removed when viewing a split cage or rendering the cage to create a 3D-printable object.
@@ -79,9 +82,6 @@ IMPORTANT: Make sure to change the **tap or heat set holes** setting to select t
 <img width="622" height="298" src="https://github.com/user-attachments/assets/123a258b-fbe1-4cf1-9ad3-e6ea1a39acc9" />
 
 IMPORTANT: The holes will probably need to be chased to ensure proper size and roundness. The ideal drill bit size for this is to start with a #51 bit (1.702mm) and follow with a #50 bit (1.78mm) if needed. The holes are 5mm deep, so segments of filament used as alignment pins need only be around 8mm long.
-
-**allow half heights** :: This setting will instruct the script to allow half-unit-height (0.5U or 7/8" or 22.225mm) multiples for cage heights instead of insisting on full units. This can make more compact racks, especially for mini (10") and micro (6") rack setups where the equipment in the rack is generally significantly smaller than typical equipment in a 19" rack. This makes completed cages asymmetrical vertically, however, but two half-unit-multiple cages can be mounted one above the other by flipping one of the two.  
-<img width="628" height="298" src="https://github.com/user-attachments/assets/6ba8ab67-4908-4c64-9ac4-8358c6be861d" />
 
 ### Additional Faceplate Modifications
 
