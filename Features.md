@@ -11,7 +11,7 @@ _**Features**_
 * Back/sides/top/bottom are mostly open for ventilation as long as the device is at least 30mm deep. (Back is always open with a retaining lip around the perimeter regardless of depth.) There may be clearance issues for devices that have connections close to their edges, but thus far everything I've tried has fit without issue. (You'll probably have to remove any rubber/plastic feet on the bottom of the device though.)
 * The script can also generate up to two additional modifications to the faceplate, which can be any of the following:
     * A single keystone module
-    * Two keystone modules side-by-side
+    * Two or three keystone modules side-by-side
     * 30, 40, 60, or 80mm case fan
 * Modifications can be positioned with a configurable offset distance relative to horizontal center, and one modification can be automatically placed if there is adequate room between the cage and the nearest edge of the safe inside width of the rack. If a modification cannot fit, the script will automatically remove it.
 * By default, the device is centered on the faceplate in both axes. There's no up/top or down/bottom for cages with full unit heights - the cage is symmetrical. An offset setting allows moving the cage toward one side or the other, which can be used to place larger modifications like case fans next to the cage.
