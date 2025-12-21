@@ -1,4 +1,4 @@
-_Parametric Rack Cage Generator Wiki - Home_
+_Cagemaker PRCG (Parametric Rack Cage Generator) Wiki - Home_
 
 ---
 
