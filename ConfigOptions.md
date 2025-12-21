@@ -10,7 +10,7 @@ The script includes a number of safeguards to make it harder to accidentally cre
 <img width="471" height="576" src="https://github.com/user-attachments/assets/e73ff78e-dceb-48ce-9aad-1184787a5953" />
 
 The typical dimensional, fitment, and sizing rules this script follows are summed up here:
-<img width="960" height="408" src="https://github.com/user-attachments/assets/f6e1ab54-6d89-4496-96df-bff2017f73a4" />
+<img width="960" height="408" src="https://github.com/user-attachments/assets/f6e1ab54-6d89-4496-96df-bff2017f73a4" />  
 Dimensions for 6"/7" racks follow those for 10", with the obvious reduction of overall outer width.
 
 
@@ -40,7 +40,7 @@ IMPORTANT: The script will automatically scale this setting to accommodate a dev
 **allow half heights** :: This setting will instruct the script to allow half-unit-height (0.5U or 7/8" or 22.225mm) multiples for cage heights instead of insisting on full units. This can make more compact racks, especially for mini (10") and micro (6") rack setups where the equipment in the rack is generally significantly smaller than typical equipment in a 19" rack. This makes completed cages asymmetrical vertically, however, but two half-unit-multiple cages can be mounted one above the other by flipping one of the two.  
 <img width="628" height="298" src="https://github.com/user-attachments/assets/6ba8ab67-4908-4c64-9ac4-8358c6be861d" />
 
-### Cage Options
+### Rulers/Guides
 
 **show ruler** :: This setting will enable or disable the display of a measured ruler (graduated in millimeters) that will help in determining offsets for the cage proper, which by default is both vertically and horizontally centered within the rack space but can be moved to either side without changing its internal dimensions. This ruler is only visible when previewing the rack cage - it is automatically removed when viewing a split cage or rendering the cage to create a 3D-printable object.
 <img width="754" height="367" src="https://github.com/user-attachments/assets/9137ff36-bb18-4add-82e0-d07248db9d7a" />
@@ -48,7 +48,9 @@ IMPORTANT: The script will automatically scale this setting to accommodate a dev
 **show build outline** :: Related to the **show ruler** setting above, this setting will enable a cubic outline of the size of the given volume in millimeters. This serves as a guide for the 3D printer's build area, and is displayed when the ruler is enabled and subsequently is automatically disabled when rendering the cage, but unlike the ruler it is still displayed when the **split cage into two halves** option is enabled. Setting this to zero disables the build outline regardless of whether the ruler is enabled.  
 <img width="619" height="296" src="https://github.com/user-attachments/assets/4e02e242-ff00-40c7-95d7-351c980f19a2" />
 
-IMPORTANT: The outline assumes a truly cubic build volume and not a rectangular cuboid with differing axis lengths. Many printers have non-cubic build areas, with a Z axis that may be taller or shorter than the size of the "footprint" of the build plate. Plan accordingly when designing cages so that the cage's printed height does not exceed the printer's Z-axis print capability.
+IMPORTANT: The outline assumes a truly cubic build volume and not a rectangular cuboid with differing axis lengths. Many printers have non-cubic build areas, with a Z axis that may be taller or shorter than the size of the "footprint" of the build plate. Plan accordingly when designing cages so that the cage's printed height does not exceed the printer's Z-axis print capability - to assist in managing this, the Z-axis height required for printing the cage is shown when **show ruler** is enabled.
+
+### Cage Options
 
 **tap or heat set holes** :: This setting determines the sizes of holes the script creates for bolting partial-widths or split cages together. By default, the setting is 5.25mm, which is a close-tolerance clearance fit for M5. When choosing hardware for bolt-together half- and third-width cages, it's a good idea to select the desired bolt size's clearance fit for one side and the corresponding bolt size's tapping or heat-set insert diameter for the other side. When selecting hardware for split cages, the script will automatically apply the close-tolerance clearance size to the tabs that bolt the cage halves together and use this setting for the tab-slot side.
 
