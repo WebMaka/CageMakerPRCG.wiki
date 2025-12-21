@@ -1,10 +1,10 @@
-_[Back to Parametric Rack Cage Generator Wiki - Home](Home)_
+_[Back to Cagemaker PRCG (Parametric Rack Cage Generator) Wiki - Home](Home)_
 
 ---
 
 _**License**_
 
- Copyright © 2025 by WebMaka - this file is licensed under CC BY-NC-SA 4.0.
+ Copyright © 2025-2026 by WebMaka - this file is licensed under CC BY-NC-SA 4.0.
  To view a copy of this license, visit
    https://creativecommons.org/licenses/by-nc-sa/4.0/
 
