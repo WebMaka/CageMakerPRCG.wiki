@@ -56,8 +56,13 @@ IMPORTANT: The outline assumes a truly cubic build volume and not a rectangular 
 
 IMPORTANT: Ensure the proper hardware is selected before rendering the completed cage object! If this is properly configured, holes for hardware should need minimal or no chasing with a drill except in cases where the hole in the printed cage isn't adequately round because of how 3D printers handle holes on the same plane as the build plate.
 
-**cage offset** :: This setting "scoots" the cage proper to one side of the faceplate. A ZERO value places the cage at the dead center both vertically and horizontally, positive values move it to one side, and negative to the other.  
+**cage horizontal offset** :: This setting "scoots" the cage proper to one side of the faceplate. A ZERO value places the cage at the dead center horizontally, positive values move it to one side, and negative to the other.  
 <img width="941" height="304" src="https://github.com/user-attachments/assets/978bce45-9d00-49b6-a5ef-f2a3dd07a353" />
+
+IMPORTANT: The script enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at center and display a warning message.
+
+*NEW IN 0.21* :: **cage vertical offset** :: This setting "scoots" the cage proper to one side of the faceplate. A ZERO value places the cage at the dead center horizontally, positive values move it to one side, and negative to the other. Similar to its horizontal counterpart, but in the vertical axis.  
+<img width="934" height="293" src="https://github.com/user-attachments/assets/86825f7f-e274-42df-88a8-09a89eeebb5b" />
 
 IMPORTANT: The script enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at center and display a warning message.
 
@@ -94,7 +99,10 @@ These settings add new ports, connectors, or mounting points to the faceplate.
 As of this version, the following options are available:
 * A single Keystone module receptacle;
 * Two Keystone module receptacles, side-by-side;
+* Two Keystone module receptacles, stacked vertically;
 * Three Keystone module receptacles, side-by-side;
+* Four Keystone module receptacles in a two-by-two arrangement;
+* Six Keystone module receptacles in a three-by-two arrangement;
 * One 30mm case fan;
 * One 40mm case fan;
 * One 60mm case fan (requires at least 2U of height);
