@@ -28,3 +28,10 @@ _**Version and Revision History**_
    - Modified the support structure generation code to increase the structure's size when increasing the "heavy device" setting, which allows fitting smaller devices into fewer units when they don't require thickened supports. The new device height limit on otherwise-default settings is 28mm/unit.
    - Consolidated some options to make the script easier to use.
    - Fixed a number of bugs and consolidated the script's code.
+
+ 0.21 - 23 Dec 2025
+ 
+   - Added a vertical offset setting, which adds the ability to shift the cage 
+     off vertical center.
+   - Cleaned up code in a number of places (hat tip: Reddit user "oldesole1")
+   - Fixed a number of new bugs.
