@@ -61,7 +61,9 @@ IMPORTANT: Ensure the proper hardware is selected before rendering the completed
 
 IMPORTANT: The script enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at center and display a warning message.
 
-*NEW IN 0.21* :: **cage vertical offset** :: This setting "scoots" the cage proper to one side of the faceplate. A ZERO value places the cage at the dead center horizontally, positive values move it to one side, and negative to the other. Similar to its horizontal counterpart, but in the vertical axis.  
+IMPORTANT: Shifting a cage to one side can open up free space for modifications such as adding Keystone receptacles or case fans.
+
+*NEW IN 0.21* :: **cage vertical offset** :: This setting "scoots" the cage proper to the top or bottom edge of the faceplate. A ZERO value places the cage at the dead center vertically, positive values move it to one edge, and negative to the other. Similar to its horizontal counterpart, but in the vertical axis. (Note that "up" is subjective in this context. )  
 <img width="934" height="293" src="https://github.com/user-attachments/assets/86825f7f-e274-42df-88a8-09a89eeebb5b" />
 
 IMPORTANT: The script enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at center and display a warning message.
