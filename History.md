@@ -31,7 +31,21 @@ _**Version and Revision History**_
 
  0.21 - 23 Dec 2025
  
-   - Added a vertical offset setting, which adds the ability to shift the cage 
-     off vertical center.
+   - Added a vertical offset setting, which adds the ability to shift the cage off vertical center.
    - Cleaned up code in a number of places (hat tip: Reddit user "oldesole1")
    - Fixed a number of new bugs.
+
+ 0.30 - 20 Jan 2026
+ 
+   - Added an option to print the cage proper separately from the faceplate. On printers with a large enough bed to print a full-width faceplate, this dramatically reduces the amount of support required for printing, and decreases the filament cost by a good 20% or more. Print time is also considerably faster. Cage connects to faceplate with 1.75mm filament pins or M2 screws. A setting "snap_fit_tolerance" has been added to adjust the size of the sockets on the back of the faceplate to make for a better fit.
+   - Added an option to make the bottom of the cage a shelf, which prints it as a solid side instead of removing most of it for ventillation.
+   - Added an option to construct a multiple-device cage for housing more than
+     one device of a given size, such as vertically-arranged Raspberry Pis,
+     hard drives, etc. (Swap the device height and width parameters to house
+     a device vertically.) Excellent for creating "sub-cage" style assemblies
+     of same-sized devices. (Requested by Github user "AnthonyGress".)
+   - Added an option to add a 1mm lip to the front of the cage to act as a
+     retainer for the device in the cage. This also triggers recessing the
+     device 1mm into the cage to compensate for the retention lip.
+   - Converted number-based setting values to sliders to prevent several out-
+     of-range errors.
