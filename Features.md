@@ -4,23 +4,53 @@ _[Back to Cagemaker PRCG (Parametric Rack Cage Generator) Wiki - Home](Home)_
 
 _**Features**_
 
-* Generates a front-loaded (read: device is slotted in from the front) corner-cage support structure for any device by its dimensions plus a clearance value (default is 1mm), and creates a faceplate for a standard 6"/10"/19" rack that is set up to comply with EIA-310 standards. Triple-hole per 1.75"/44.45mm "unit" of height, slotted, sized for #10/M5 screws.
-* Height is automatically scaled in multiples of rack units to suit the dimensions of the device plus the support structure to hold it (which adds 20mm in all axes to the device's dimensions). So, anything shorter than 24mm will be 1U, 25-68mm tall will be 2U, and so on.
-* Width is also automatically scaled if the device plus support structure won't fit within the desired rack width minus the rack-rail clearance space of at least 15.875mm or 5/8" on each side. So, the hard cap on widths for a 6" rack is 120mm and 10" rack is 220mm.
-* Depth is only limited by practical considerations like print volume and the weight of the device making the cage sag/twist/distort. A successful test print has been holding a Minisforum MS-01 and it's almost 200mm deep.
-* Back/sides/top/bottom are mostly open for ventilation as long as the device is at least 30mm deep. (Back is always open with a retaining lip around the perimeter regardless of depth.) There may be clearance issues for devices that have connections close to their edges, but thus far everything I've tried has fit without issue. (You'll probably have to remove any rubber/plastic feet on the bottom of the device though.)
-* The script can also generate up to two additional modifications to the faceplate, which can be any of the following:
-    * A single keystone module
-    * Two or three keystone modules side-by-side
-    * 30, 40, 60, or 80mm case fan
-* Modifications can be positioned with a configurable offset distance relative to horizontal center, and one modification can be automatically placed if there is adequate room between the cage and the nearest edge of the safe inside width of the rack. If a modification cannot fit, the script will automatically remove it.
-* By default, the device is centered on the faceplate in both axes. There's no up/top or down/bottom for cages with full unit heights - the cage is symmetrical. An offset setting allows moving the cage toward one side or the other, which can be used to place larger modifications like case fans next to the cage.
-* Can split cages for printing within smaller build volumes. A 10" wide 2U cage for a device up to 200mm deep can be printed within a 220mm^3 build volume (e.g., Ender3), and a full 19" wide 2U cage for a device up to 300mm deep can be printed within a 330mm^3 build volume (e.g., Tronxy X5SA).
-* Intended for light duty use only - cages printed with PETG have been tested with 5kg/12 lb. devices, but it's not intended to generate cages to hold things like big drive arrays and what not. However, for things like networking gear or SFF PCs (read: basically most common homelab/minilab gear) it should be great.
-* Can generate half- and third-width bolt-together subpanels for 19" racks, and half-width subpanels for 10" racks. Due to standards-matching on dimensions/holes, you can mix-and-match things of the same width, e.g., a 2U half-width on one side with two 1U half-widths on the other holding three different devices of different sizes. (Again, device height will determine unit height and there are maximums on width.)
-* Can optionally generate cages with half-unit heights for small enough devices. This allows for more compact setups, especially on 10" racks where having to use a 2U cage for a device that would fit in 1.5U results in a lot of wasted space. This is great for mounting small enclosed devices like Raspberry Pis, as two in their own cases can fit side-by-side in 1.5U on a 10" rack. (NOTE: This option is disabled by default, which means that the script defaults to selecting heights as multiples of a full unit. Enabling this option also makes cages vertically asymmetrical, which means that if you use two x.5U cages the lower one will have to be physically rotated 180&deg; to align with the rack's mounting bolt holes.)
-* Automatically produces mounting hardware holes onto bolt-together rack ears or split-rack mounting tabs in the proper diameters to suit fasteners the user selects. Close-clearance and tapped holes for M3 to M6 and 4-40 to 1/4-20 hardware are included, as are heat-set threaded inserts in a variety of hole diameters for these screw sizes.
-* Default thickness of the faceplate and structural components is 4mm, but it can be thickened to 5mm or 6mm for heavier objects. There is also an option to add additional anti-sagging supports at the top and bottom for things that have a bit more weight to them.
-* Includes a toggle-enabled ruler to assist in working out positioning offsets for cage and modifications. The ruler is automatically removed when rendering a completed object for 3D printing.
-* This script can also generate cages for things you might not think about caging, such as having a 120mm square by 25mm tall 2U cage to hold a 120mm case fan horizontally above/below/between devices. It can also make tall but not very deep cages to hold things like LCD panels - I'm debating printing one to hold a 5" touchscreen LCD for my 10" 6U network rack, for example.
+### Create Widely-Compliant Rack Cages
 
+* Generates rack faceplates that are designed to comply with EIA-310 standard mounting hole patterns, which is used on the vast majority of modern rack systems. Triple-hole, slotted, 1/2"-5/8"-5/8" staggered spacing, 1.75"/44.45mm "unit" height, sized for #10/M5 mounting hardware.
+* Generates full width rack cages for 6", 7", 10", and 19" racks.
+* Generates half-width, bolt-together cages for 10" and 19" racks. Mounting ears are automatically generated on one side of the cage for bolting two of them together.
+* Generates one-third-width, bolt-together cages for 19" racks. Again, mounting ears are automatically added as required.
+* Automatically adjusts height to fit the device to mount in full "unit" multiples by default, and half-unit multiples as an option.
+* Full-unit cages are symmetrical by default. Half-unit cages are asymmetrical but two half-unit cages can be aligned by rotating one so its half-holes butt against its neighbor's half-holes.
+* Half- and third-width cages can be mixed-and-matched for height - attach two 1U halves to a single 2U half.
+* Automatically expands width to the full rack width to fit the device for half-width and third-width cages if a device is too large to fit in a partial-width cage.
+* Enforces safe mounting by maintaining a minimum mounting clearance of 15.875mm or 5/8" on both sides of the faceplate.
+
+### Durable Rack-Mounting For Smaller But Heavier Equipment
+
+* Plus-profile corner-support structure for maximum stiffness with minimal area.
+* Supports devices up to 5Kg or 11 lbs. per complete cage.
+* Defaults to 4mm thickness for all flat surfaces, but this can be increased to 5mm or 6mm for greater stiffness and better support for heavier gear.
+* Optionally add faceplate reinforcing to reduce twisting/cantilevering.
+* Optionally generate additional supports on the top and bottom of the cage.
+
+### Loads Of Customizable Cage Options
+
+* The back, sides, top, and bottom of the cage proper are mostly open for ventilation as long as the device is at least 20mm deep on any given axis. (Back is always open with a retaining lip around the perimeter regardless of depth.)
+* Easily create side-by-side cages for multiple same-sized devices - enter the dimensions of one device and increase the number of devices as needed. Excellent for mounting a lot of smaller things such as Raspberry Pis or external hard drives in minimal space.
+* By default, a cage is centered both horizontally and vertically on its faceplate. Positioning can be adjusted on both axes to move a cage to the top or bottom, to either side, or a combination of both.
+* Add up to two sets of add-on faceplate modifications, each of which can be one of the following:
+  * A single Keystone receptacle
+  * Two Keystone receptacles, either side-by-side or stacked vertically
+  * Four Keystone receptacles in a two-by-two grid
+  * Six Keystone receptacles in a three-wide-by-two-tall grid
+  * A single 30mm, 40mm, 60mm, or 80mm cooling fan
+* Faceplate modifications can be automatically centered between the device(s) and the edge of safe mounting area, or manually moved. Modifications are automatically centered vertically.
+* Optionally make the "bottom" of the cage a solid shelf.
+* Optionally add a 1mm retention "lip" on the front of the cage to help retain the device, which is recessed into the cage by 1mm to compensate.
+* Selectable hardware for bolt-together and split cages - both metric (M3 through M6) and US-standard/imperial (4-40 through 1/4-20) hardware are supported, including both clearance and threaded hole diameters as well as common heat-set insert sizes by their thread pitch and mounting hole diameters.
+
+### Wide Printer Support
+
+* Adjustable clearance setting allows for "dialing in" dimensions to compensate for the dimensional accuracy of the printer.
+* Can split a cage in half for printing on smaller-volume printers - print a 10" wide 2U tall cage within a 220mm print area. Split cages receive tabs and slots for attaching the halves together.
+* Optionally add alignment pin holes to split cages - use small 1.75mm filament "pegs" to more accurately align the cage halves.
+* Can separate the cage proper and faceplate into two components for faster printing on larger printers. Reduces print time by as much as 15% and reduces filament consumption by as much as 25%. (Separated cage should be attached to its faceplate with 1.75mm filament segments or M2 screws, and a suitable adhesive such as epoxy used to "weld" the two into a single unit.)
+
+### Making Cage Design Easier
+
+* Includes built-in "ruler" for easier layout. The ruler function automatically switches off when rendering a completed cage for printing.
+* Automatically marks estimated print height for the Z-axis when the ruler is enabled.
+* Optionally display an outline of the build volume of the printer, to help determine whether the resulting 3D object will fit the printer's working area.
+* Intelligent problem detection warns of size/fitment issues and overlap, in order to make sure the cage will work as a real thing before spending the time and filament to print the cage. Modifications that cannot fit are automatically removed, and cages that are pushed too far to any one side are automatically recentered.
+* Also runs in OpenSCAD Playground, a web-based port of OpenSCAD - design cages in a browser without having to install any software.
