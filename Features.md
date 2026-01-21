@@ -1,6 +1,3 @@
-
-<img width="71" height="55" src="https://github.com/user-attachments/assets/a944cb58-603e-4b6f-b607-0f58d7dc1779" />
-
 _[Back to Cagemaker PRCG (Parametric Rack Cage Generator) Wiki - Home](Home)_
 
 ---
