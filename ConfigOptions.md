@@ -13,6 +13,19 @@ The typical dimensional, fitment, and sizing rules this script follows are summe
 <img width="960" height="408" src="https://github.com/user-attachments/assets/f6e1ab54-6d89-4496-96df-bff2017f73a4" />  
 Dimensions for 6"/7" racks follow those for 10", with the obvious reduction of overall outer width.
 
+&nbsp;
+
+## Important Notes On Viewing Angles
+
+By default, CageMaker PRCG designs cages to be printed faceplate-down, and this orientation means that the viewing angle
+in OpenSCAD (and by extension, OpenSCAD Playground) will be as though looking at the cage from behind and above its "top" side.
+Starting with version 0.4, when the **show_ruler** option is enabled, a marker to indicate which edge is "top" will be shown
+to make it easier to determine "up" and "down" as cages are both vertically and horizontally symmetrical by default and only 
+become asymmetrical by enabling or modifying some options.
+
+&nbsp;
+
+## Individual Options
 
 ### Target Device Dimensions
 
