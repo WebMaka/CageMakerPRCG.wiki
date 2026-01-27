@@ -41,7 +41,7 @@ These settings determine the size of the cage CageMaker PRCG creates, and should
 
 IMPORTANT: Please be aware that CageMaker PRCG will automatically adjust final cage sizes to accommodate the size of the device to be caged. Height is automatically scaled by rack "units," where each "unit" of height is 1.75" or 44.45mm. (Enabling the **allow half heights** option will change the height scaling to instead be multiples of 7/8" or 22.225mm.) Width is also adjusted where necessary, and especially so for half- and third-width cages - if a device is too wide to fit in a third-cage the script will try half-width then full-width, and if a device is too wide to fit into a half-width cage the script will switch to full-width. Really wide devices will be pushed over to the 19" size.
 
-*NEW IN 0.3* :: **number_of_devices** :: This setting creates multiple copies of the cage for the given device dimensions, stacked side-by-side and separated by a wall. This is useful for situations where a cage is needed to hold more than one of the same device, such as a cluster of Raspberry Pis or other SBCs.  
+*NEW IN 0.3* :: **number of devices** :: This setting creates multiple copies of the cage for the given device dimensions, stacked side-by-side and separated by a wall. This is useful for situations where a cage is needed to hold more than one of the same device, such as a cluster of Raspberry Pis or other SBCs.  
 <img width="504" height="304" src="https://github.com/user-attachments/assets/f9a69815-8d6a-4cd9-b9cc-91261c27ea0f" />
 
 IMPORTANT: For smaller devices such as tiny-form-factor SBCs like a Raspberry Pi, swap the **device_height** and **device_width** setting values so that the devices are rotated 90 degrees, effectively standing them upright on their sides.
