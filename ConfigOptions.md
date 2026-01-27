@@ -19,7 +19,7 @@ Dimensions for 6"/7" racks follow those for 10", with the obvious reduction of o
 
 By default, CageMaker PRCG designs cages to be printed faceplate-down, and this orientation means that the viewing angle
 in OpenSCAD (and by extension, OpenSCAD Playground) will be as though looking at the cage from behind and above its "top" side.
-Starting with version 0.4, when the **show_ruler** option is enabled, a marker to indicate which edge is "top" will be shown
+Starting with version 0.4, when the **show ruler** option is enabled, a marker to indicate which edge is "top" will be shown
 to make it easier to determine "up" and "down" as cages are both vertically and horizontally symmetrical by default and only 
 become asymmetrical by enabling or modifying some options.
 
@@ -41,7 +41,7 @@ These settings determine the size of the cage CageMaker PRCG creates, and should
 
 IMPORTANT: Please be aware that CageMaker PRCG will automatically adjust final cage sizes to accommodate the size of the device to be caged. Height is automatically scaled by rack "units," where each "unit" of height is 1.75" or 44.45mm. (Enabling the **allow half heights** option will change the height scaling to instead be multiples of 7/8" or 22.225mm.) Width is also adjusted where necessary, and especially so for half- and third-width cages - if a device is too wide to fit in a third-cage the script will try half-width then full-width, and if a device is too wide to fit into a half-width cage the script will switch to full-width. Really wide devices will be pushed over to the 19" size.
 
-*NEW IN 0.3* :: **number_of_devices** :: This setting creates multiple copies of the cage for the given device dimensions, stacked side-by-side and separated by a wall. This is useful for situations where a cage is needed to hold more than one of the same device, such as a cluster of Raspberry Pis or other SBCs.
+*NEW IN 0.3* :: **number_of_devices** :: This setting creates multiple copies of the cage for the given device dimensions, stacked side-by-side and separated by a wall. This is useful for situations where a cage is needed to hold more than one of the same device, such as a cluster of Raspberry Pis or other SBCs.  
 <img width="504" height="304" src="https://github.com/user-attachments/assets/f9a69815-8d6a-4cd9-b9cc-91261c27ea0f" />
 
 IMPORTANT: For smaller devices such as tiny-form-factor SBCs like a Raspberry Pi, swap the **device_height** and **device_width** setting values so that the devices are rotated 90 degrees, effectively standing them upright on their sides.
@@ -51,7 +51,7 @@ IMPORTANT: For smaller devices such as tiny-form-factor SBCs like a Raspberry Pi
 
 These settings tell CageMaker PRCG what rack it should generate cages to fit, when possible.
 
-**rack cage width** :: This determines the target size of the rack into which the cage is to be mounted. 6", 7", 10", and 19" will generate cages whose faceplates will cover the full rack width , 5" is a half-width cage for 10" racks, 6.33" is a third-width cage for 19" racks, and 9.5" is a half-width cage for 19" racks. Half- and third-width cages will automatically include right-angle ears on one or both sides to allow partial-width cages to be bolted together to become a single unit the full width of the rack, so make sure to change the **tap or heat set holes** setting to select the fasteners to use to bolt these together - Ideally, select a clearance screw size for one side and the corresponding threading or insert size for the other.
+**rack cage width** :: This determines the target size of the rack into which the cage is to be mounted. 6", 7", 10", and 19" will generate cages whose faceplates will cover the full rack width , 5" is a half-width cage for 10" racks, 6.33" is a third-width cage for 19" racks, and 9.5" is a half-width cage for 19" racks. Half- and third-width cages will automatically include right-angle ears on one or both sides to allow partial-width cages to be bolted together to become a single unit the full width of the rack, so make sure to change the **tap or heat set holes** setting to select the fasteners to use to bolt these together - Ideally, select a clearance screw size for one side and the corresponding threading or insert size for the other.  
 <img width="942" height="307" src="https://github.com/user-attachments/assets/30e599c2-2214-42df-8c04-e141a8aec3f7" />
 
 IMPORTANT: CageMaker PRCG will automatically scale this setting to accommodate a device that is too large to fit within the selected size, and will display a warning message in the console if this is the case. Be aware that the support structure to hold the device will add 16-20mm to its dimensions depending on the current **heavy device** setting, so a 120mm side device that's 35mm tall will require 136-140mm of width and 51-55mm of height to safely enclose, so be sure to compensate for the extra size requirements when planning on rack-mounting devices.
@@ -61,7 +61,7 @@ IMPORTANT: CageMaker PRCG will automatically scale this setting to accommodate a
 
 ### Rulers/Guides
 
-**show ruler** :: This setting will enable or disable the display of a measured ruler (graduated in millimeters) that will help in determining offsets for the cage proper, which by default is both vertically and horizontally centered within the rack space but can be moved to either side without changing its internal dimensions. This ruler is only visible when previewing the rack cage - it is automatically removed when viewing a split cage or rendering the cage to create a 3D-printable object.
+**show ruler** :: This setting will enable or disable the display of a measured ruler (graduated in millimeters) that will help in determining offsets for the cage proper, which by default is both vertically and horizontally centered within the rack space but can be moved to either side without changing its internal dimensions. This ruler is only visible when previewing the rack cage - it is automatically removed when viewing a split cage or rendering the cage to create a 3D-printable object.  
 <img width="754" height="367" src="https://github.com/user-attachments/assets/9137ff36-bb18-4add-82e0-d07248db9d7a" />
 
 **show build outline** :: Related to the **show ruler** setting above, this setting will enable a cubic outline of the size of the given volume in millimeters. This serves as a guide for the 3D printer's build area, and is displayed when the ruler is enabled and subsequently is automatically disabled when rendering the cage, but unlike the ruler it is still displayed when the **split cage into two halves** option is enabled. Setting this to zero disables the build outline regardless of whether the ruler is enabled.  
@@ -87,7 +87,7 @@ IMPORTANT: Shifting a cage to one side can open up free space for modifications 
 
 IMPORTANT: CageMaker PRCG enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at center and display a warning message.
 
-*NEW IN 0.3* :: **make_bottom_a_shelf** :: When enabled, the bottom of the cage is generated as a solid shelf instead of being open for ventilation.
+*NEW IN 0.3* :: **make bottom a shelf** :: When enabled, the bottom of the cage is generated as a solid shelf instead of being open for ventilation.  
 <img width="333" height="303" src="https://github.com/user-attachments/assets/6275c4db-5d0b-4ac0-b03d-0223e196730f" />
 
 **heavy device** :: This setting determines the thickness of the surfaces generated by CageMaker PRCG. By default, this is 4mm, but for heavier devices this setting can increase that value to 5mm or 6mm. Note that while this will make a stronger cage, it will also consume more filament and take longer to print.  
@@ -111,15 +111,15 @@ IMPORTANT: Make sure to change the **tap or heat set holes** setting to select t
 
 IMPORTANT: Enabling this option overrides the **print_cage_separately** setting.
 
-*NEW IN 0.3* :: **print_cage_separately** :: This setting will trigger the separation of the cage proper from the faceplate, with the cage being flipped upside-down and placed next to the faceplate. This substantially reduces print time and filament consumption (by around 15% and 25%, respectively, for the default cage settings) but makes an overall weaker cage that has to be assembled prior to use. The two parts can be assembled with adhesive but should be held together at least initially with 1.75mm filament segments as pins or (better) M2 screws - holes are generated in both parts for this purpose.
+*NEW IN 0.3* :: **print cage separately** :: This setting will trigger the separation of the cage proper from the faceplate, with the cage being flipped upside-down and placed next to the faceplate. This substantially reduces print time and filament consumption (by around 15% and 25%, respectively, for the default cage settings) but makes an overall weaker cage that has to be assembled prior to use. The two parts can be assembled with adhesive but should be held together at least initially with 1.75mm filament segments as pins or (better) M2 screws - holes are generated in both parts for this purpose.
 
 <img width="338" height="309" src="https://github.com/user-attachments/assets/fef5aa68-14ad-4a9c-9094-32fc5b40ecdd" />
 
-IMPORTANT: The **snap_fit_tolerance** setting adjusts the sizing of the sockets on the back of the faceplate into which the cage's legs will attach. This should be a snug fit but not so tight that assembly is difficult.
+IMPORTANT: The **snap fit tolerance** setting adjusts the sizing of the sockets on the back of the faceplate into which the cage's legs will attach. This should be a snug fit but not so tight that assembly is difficult.
 
 IMPORTANT: Enabling **split cage into two halves** overrides this setting.
 
-*NEW IN 0.3* :: **add_retention_lip** :: When this setting is enabled, CageMaker PRCG will generate a 1mm "lip" around the perimeter of the faceplate to act as a retainer for the device in the cage. This should produce a tight friction fit during insertion, and help hold the device in the cage. To compensate for this, the cage will be generated 1mm deeper and the device recessed into the cage accordingly.
+*NEW IN 0.3* :: **add retention lip** :: When this setting is enabled, CageMaker PRCG will generate a 1mm "lip" around the perimeter of the faceplate to act as a retainer for the device in the cage. This should produce a tight friction fit during insertion, and help hold the device in the cage. To compensate for this, the cage will be generated 1mm deeper and the device recessed into the cage accordingly.
 
 **add alignment pin holes** :: This setting will enable the addition of 1.75mm holes along mating surfaces for bolt-together and split cages, into which short lengths of filament can be inserted to act as alignment pins or dowels. This makes aligning the front (faceplate) of multiple cages or a multi-part cage assembly much easier.  
 <img width="622" height="298" src="https://github.com/user-attachments/assets/123a258b-fbe1-4cf1-9ad3-e6ea1a39acc9" />
@@ -142,7 +142,7 @@ As of this version, the following options are available:
 * One 30mm case fan;
 * One 40mm case fan;
 * One 60mm case fan (requires at least 2U of height);
-* One 80mm case fan (requires at least 2U of height).
+* One 80mm case fan (requires at least 2U of height).  
 <img width="914" height="248" src="https://github.com/user-attachments/assets/e36bab2b-1eb1-4fa3-8d88-eff51c494a5c" />
 
 **mod one offset** :: Sets the horizontal position for the port, connector, or mounting point, relative to the center of the faceplate. If this is left at zero, CageMaker PRCG will attempt to place it automatically to one side of the cage if there is sufficient room to do so.  
@@ -158,7 +158,7 @@ As the name implies, settings in this section should not need to be changed unde
 
 **cutout radius** :: This setting determines whether the side/top/bottom cutouts have rounded corners, and if so, how round. As a general rule there should be no reason to change this from the default.
 
-*NEW IN 0.3* :: **snap_fit_tolerance** :: This setting adjusts the sockets on the back of the faceplate when printing the cage and faceplate separately.
+*NEW IN 0.3* :: **snap fit tolerance** :: This setting adjusts the sockets on the back of the faceplate when printing the cage and faceplate separately.
 
 **this fn** :: This sets the facet count of all curved surfaces. Higher values make for smoother curves but _significantly_ increase render time and can slow the script down horribly.
 
