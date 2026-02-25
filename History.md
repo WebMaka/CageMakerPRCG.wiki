@@ -49,3 +49,49 @@ _**Version and Revision History**_
      device 1mm into the cage to compensate for the retention lip.
    - Converted number-based setting values to sliders to prevent several out-
      of-range errors.
+
+0.40 - 22 Feb 2026
+ 
+   - Added support for non-standard rack geometries, as well as alternative
+     hole patterns for EIA-310 racks. This should allow the creation of usable
+     rack cages for practically any rackmount system on Earth regardless of
+     whether it complies with existing standards, as well as supporting any 
+     newly emergent designs even if they don't match EIA-310 layout.
+   - Added options for creating quarter-width cages for 19" racks. This allows
+     for projects like placing four Raspberry Pis into a single unit of height
+     on a 19" rack.
+   - Added an option to round the corners of the faceplate cutout through which
+     the device inserts into the cage. Note that this does NOT round the corners
+     within the cage proper, so using either "extra support" or "make bottom a
+     shelf" options might be advisable depending on the shape of the device.
+     (Requested by MakerWorld user "eriekr".)
+   - Added an option to create a faceplate without a cage, setting the height
+     to a specific number of units. Modifications are still enabled, but most
+     cage creation features become unavailable.
+   - Added an option to only provide screw holes for the top-most and bottom-
+     most mounting holes on the faceplate. This makes for neater aesthetics on
+     small cages on small racks where there is no real need for a ton of screws.
+   - Added options for placing mounting holes in ears along the shorter edge
+     of a cage, or the corners of the cage opening, or both. Holes are aligned
+     with the edge of the cage opening. This is intended to support subrack
+     systems that insert into cage openings and secure with screws.
+   - Added an option to make the sides of the cage solid instead of removing
+     most of them for ventillation. (Requested by MakerWorld user "Stephen".)
+   - Added an option to expend the gap between multiple devices, which can be
+     useful for thermal management in densely populated builds. (Requested by
+     MakerWorld user "Stephen".)
+   - Added the capacity to change mounting hole sizes.
+   - Expanded faceplate modifications to add support for 10mm, 12mm, 16mm, 
+     and 19mm pushbuttons and panel lights, as well as dual 30mm and 40mm 
+     cooling fans.
+   - Adjusted spacing on split cages so that a 10" 2U cage can fit within a
+     180mm sqare footprint - print a 10" 2U cage on an A1 Mini!
+   - Added a "CAGE TOP" marker to the ruler feature, to make it more obvious
+     which way is "up" relative to the faceplate.
+   - Added a number of example printers to the list of sizes in the build outline
+     option, to make selecting an outline size easier for several popular printers.
+   - Added a unit-height indicator to the ruler feature, to make the size of
+     the generated cage, in units, more apparent.
+   - Revamped the layout of options in the Customizer, so as to more intelligently
+     and sensibly group them.
+   - Fixed a few edge-case bugs.
