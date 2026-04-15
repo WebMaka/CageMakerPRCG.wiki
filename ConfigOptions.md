@@ -20,7 +20,7 @@ Starting with version 0.40, CageMaker PRCG can optionally generate cages that do
 
 The typical dimensional, fitment, and sizing rules this script follows are summed up here:
 <img width="960" height="408" src="https://github.com/user-attachments/assets/f6e1ab54-6d89-4496-96df-bff2017f73a4" />  
-Dimensions for 5"/6"/7" racks follow those for 10", with an obvious reduction of overall outer width.
+Dimensions for 5"/6"/7" racks follow those for 10" unless a noncompliant rack geometry is selected, with an obvious reduction of overall outer width.
 
 &nbsp;
 
@@ -479,9 +479,8 @@ Sets the horizontal position for the port, connector, or mounting point, relativ
 
 ### Custom Cutout Options
 
-:new: *NEW in version 0.50* :: Starting with version 0.50, up to three user-defined cutouts can be chosen as faceplate modifications. These cutouts can be round or rectangular, and can be placed as a repeating grid.  
+:new: *NEW in version 0.50* :: Starting with version 0.50, up to three user-defined cutouts can be chosen as faceplate modifications. These cutouts can be round or rectangular, and can be placed as a repeating grid of up to twelve wide by four rows tall.  
 <img width="478" height="278" src="https://github.com/user-attachments/assets/99ebbb63-b074-4502-aaa0-9ec11b56d882" />
-
 
 <a id="custom_cutout_a_shape" />**custom cutout a shape**  
 :new: *NEW in version 0.50*  
@@ -500,15 +499,15 @@ Sets the width if rectangular of custom cutout A. This setting is ignored if cus
 Sets the corner radius for rounded corners of custom cutout A when using a rectangular cutout. Set this to zero to disable corner rounding. This setting is ignored if custom cutout A is round.
 
 > [!IMPORTANT]
-> Corner radius is restricted to just under half of the shorter of the length and heigh dimensions of the rectangular cutout's size. Increasing the value past that point will have no effect.
+> Corner radius is restricted to just under half of the shorter of the length and height dimensions of the rectangular cutout's size. Increasing the value past that point will have no effect.
 
 &nbsp;
 
-> [!IMPORTANT]
-> A 4mm square outer perimiter is added to the cutout in order to create solid fill on ventilated faceplates. This will add an 8mm space between adjacent copies of the cutout when placed in a grid.
-
 > [!TIP]
 > In order to enable a custom cutout, it must be selected as a [faceplate modification](#Additional_Faceplate_Modifications).
+
+> [!IMPORTANT]
+> A 4mm square outer perimiter is added to the cutout in order to create solid fill on ventilated faceplates. This will add an 8mm space between adjacent copies of the cutout when placed in a grid.
 
 > [!IMPORTANT]
 > The options for custom cutouts B and C are similar to those for custom cutout A.
