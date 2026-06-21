@@ -38,6 +38,21 @@ in OpenSCAD (and by extension, OpenSCAD Playground) will be as though looking at
 
 ## Individual Options
 
+### Target Device Presets
+
+The easiest custom rack generation ever - pick a device from a list and immediately get a ready-to-render basic cage for mounting that device into a 10" rack without requiring any additional work.
+
+> [!IMPORTANT]
+> Selecting a device preset will automatically set the device dimensions (height, width, and depth) and override the settings for [**manual support cage base size**](#manual_support_cage_base_size) and [**manual heavy device**](#manual_heavy_device) in order to suit the typical needs for supporting the selected device. For some devices, [**make bottom a shelf**](#make_bottom_a_shelf) will also be enabled - this should be expected if the device has a non-flat bottom.
+
+<a id="preconfigured_device" />**preconfigured device**  
+:new: *NEW in version 0.60* :: Select a device from the list to automatically configure a cage to contain it.
+
+> [!IMPORTANT]
+> Please be aware that this only presets the cage for the size, shape, and weight of the device, and other settings may need to be adjusted for best results.
+
+&nbsp;
+
 ### Target Device Dimensions
 
 These settings determine the size of the cage CageMaker PRCG creates based on the dimensions of the device to be caged.
@@ -45,17 +60,20 @@ These settings determine the size of the cage CageMaker PRCG creates based on th
 > [!TIP]
 > Consult the manufacturer's information for the device in order to obtain its dimensions without having to measure them. Also, CageMaker PRCG does not support fractions of a millimeter in device dimensions - for measurements that are partial-millimeter, round up to the next whole number.
 
-<a id="device_depth" />**device depth**  
+<a id="manual_device_depth" />**manual device depth**  
 Depth (front-to-back) of the device, in mm.
 
-<a id="device_width" />**device width**  
+<a id="manual_device_width" />**manual device width**  
 Width (left-to-right) of the device, in mm.
 
-<a id="device_height" />**device height**  
+<a id="manual_device_height" />**manual device height**  
 Height (top-to-bottom) of the device, in mm. This should EXclude any plastic or rubber feet on the bottom of the device, which should be removed.
 
 > [!IMPORTANT] 
 > Please be aware that CageMaker PRCG will automatically adjust final cage sizes to accommodate the size of the device to be caged plus the support structure that forms the cage proper. Height is automatically scaled by rack "units," where each "unit" of height is 1.75" or 44.45mm by default when [**rack geometry**](#rack_geometry) is set to any of the EIA-310 options. (Enabling the [**allow half heights**](#allow_half_heights) option will change the height scaling to instead be multiples of 7/8" or 22.225mm for EIA-310 racks, and half of the unit height for non-EIA.) Width is also adjusted where necessary, and especially so for half-, third-, and quarter-width cages - if a device is too wide to fit in a third-cage the script will try half-width then full-width, and if a device is too wide to fit into a half-width cage the script will switch to full-width. Really wide devices will be pushed over to the 19" size.
+
+> [!IMPORTANT]
+> Selecting a device preset will automatically set these dimensions, and changing them here after selecting a device preset will subsequently have no effect.
 
 > [!TIP]
 > For caging multiple smaller devices side-by-side with a [**number of devices**](#number_of_devices) setting of two or more, such as tiny-form-factor SBCs like a Raspberry Pi, swap the [**device height**](#device_height) and [**device width**](#device_width) setting values so that the devices are rotated 90 degrees, effectively standing them upright on their sides.
@@ -63,9 +81,24 @@ Height (top-to-bottom) of the device, in mm. This should EXclude any plastic or 
 > [!TIP]
 > If the device is not rectangular with squared corners, it may be useful to set options such as [**faceplate rounded corners**](#faceplate_rounded_corners), [**extra support**](#extra_support), and [**make bottom a shelf**](#make_bottom_a_shelf) to more safely support the device.
 
-<a id="heavy_device" />**heavy device**  
+<a id="manual_support_cage_base_size" />**manual support cage base size**  
+:new: *NEW in version 0.60* :: This setting controls the geometry of the cage proper, ranging from a simple box to exaggerated plus-shaped corners for additional rigidity. Reducing this setting makes the cage smaller, which allows for a taller device before increasing the cage height by another unit, but trades structural strength for compact size. The default setting is suitable for most devices up to around 3Kg/7 lbs. and 150mm in depth - increasing this setting and/or **heavy device** below may be needed for longer and/or heavier devices.
+
+> [!IMPORTANT]
+> Selecting a device preset will override this setting.
+
+> [!TIP]
+> With the **heavy device** setting left at its default value, this setting will create a cage that adds 12mm plus the value of the [**device clearance**](#device_clearance) setting (0.5mm by default) to the size of the device, and for EIA-310 standard racks this results in the maximum device height to keep the cage at one unit of height (or, 44.45mm) being 32mm. Reducing this setting to the "plain box" option will reduce the cage size to 8mm, and the maximum device height to fit into one unit becomes 36mm.
+
+> [!TIP]
+> This setting pairs well with the options that make the bottom, sides, and top solid for moderately heavy devices that don't have ventilation requirements for their top/bottom/sides.
+
+<a id="manual_heavy_device" />**manual heavy device**  
 This setting determines the thickness of the surfaces generated by CageMaker PRCG. By default, this is 4mm, but for heavier devices this setting can increase that value to 5mm, 6mm, or 8mm and for lighter devices this can be lowered to 3.175mm (or 1/8"). Note that while this will make a stronger cage, it will also consume more filament and take longer to print.  
 <img width="626" height="299" src="https://github.com/user-attachments/assets/0de85ebb-e73d-4a8b-9992-bfd9ac154d9a" />
+
+> [!IMPORTANT]
+> Selecting a device preset will override this setting.
 
 <a id="number_of_devices" />**number of devices**  
 This setting creates multiple copies of the cage using the given device dimensions, stacked side-by-side and separated by a wall whose thickness is set by the [**heavy device**](#heavy_device) setting. This is useful for situations where a cage is needed to hold more than one of the same device, such as a cluster of Raspberry Pis or other SBCs.  
@@ -203,6 +236,14 @@ CageMaker PRCG can generate faceplates without a cage to hold a device, which is
 > [!IMPORTANT]
 > Creating a cageless faceplate will naturally disable all cage-centric options.
 
+<a id="reduce_faceplate_to_2d" />**reduce faceplate to 2d**  
+:new: *NEW in version 0.60* :: Reduces a cageless faceplate to a 3D object for export. (OpenSCAD can export 2D objects to SVG, DXF, PDF, and CSG.) Ideal for creating a 2D pattern for engraving or laser-cutting.  
+<img width="661" height="196" src="https://github.com/user-attachments/assets/cdd2a441-cafc-4d94-9a47-b4ceece4a31c" />
+
+
+> [!NOTE]
+> This option can only be enabled when [**faceplate only**](#faceplate_only) option is set to generate a cageless faceplate. After rendering a completed faceplate with this option eabled, use File menu > Export to export the resulting faceplate to a 2D-file format.
+
 <a id="narrow_edge_centered_holes" />**narrow edge centered holes**  
 Some subrack systems employ additional screws to retain modules in special rack cages. This setting enables the generation of the corresponding screw holes along the narrower edges of the cage's faceplate opening. The holes are aligned with the edges of the faceplate opening and automatically include tabs that protrude into the opening.  
 <img width="378" height="316" src="https://github.com/user-attachments/assets/ca0878de-5db3-4ac6-8700-d03ae61da9c4" />
@@ -288,7 +329,7 @@ This setting "scoots" the cage proper to one side of the faceplate. A ZERO value
 <img width="941" height="304" src="https://github.com/user-attachments/assets/978bce45-9d00-49b6-a5ef-f2a3dd07a353" />
 
 > [!IMPORTANT]
->CageMaker PRCG enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at horizontal center and display a warning message.
+> CageMaker PRCG enforces clearance reservations for mounting, which for EIA-310 compliant racks is a 5/8" or 15.875mm mount space on either side of the faceplate. Moving a cage too far to one side so that it enters this zone will trigger a "sanity check" that will reposition the cage back at horizontal center and display a warning message.
 
 > [!TIP]
 > Shifting a cage to one side can open up free space for modifications such as adding Keystone receptacles or case fans.
@@ -304,6 +345,9 @@ This setting "scoots" the cage proper to the top or bottom edge of the faceplate
 When enabled, the bottom of the cage is generated as a solid shelf instead of being open for ventilation.  
 <img width="333" height="303" src="https://github.com/user-attachments/assets/6275c4db-5d0b-4ac0-b03d-0223e196730f" />
 
+> [!IMPORTANT]
+> When using a device preset, this option may be force-enabled for some devices.
+
 <a id="make_sides_solid" />**make sides solid**  
 When enabled, the sides of the cage are generated as solid walls instead of being open for ventilation. Couple this with [**make bottom a shelf**](#make_bottom_a_shelf) for extra rigidity.  
 <img width="384" height="314" src="https://github.com/user-attachments/assets/95301673-0098-4d2e-8dcf-b0e6edbe577e" />
@@ -314,7 +358,7 @@ When enabled, the top of the cage is generated as a solid wall instead of being 
 <img width="426" height="368" src="https://github.com/user-attachments/assets/309fcb78-4edf-4d6e-aaae-e5335e0f6301" />
 
 > [!TIP]
-> Enabling the [**make bottom a shelf**](#make_bottom_a_shelf), [**make sides solid**](#make_sides_solid), and [**make top solid**](#make_top_solid) options together removes all ventilation cutouts and prints a solid cage with only the back open. This can speed up print time and reduces support requirements, but is only realistically suited for devices that either have no ventilation requirements or only vent heat front-and-back.
+> Enabling the [**make bottom a shelf**](#make_bottom_a_shelf), [**make sides solid**](#make_sides_solid), and [**make top solid**](#make_top_solid) options together removes all ventilation cutouts and prints a solid "box" cage with only the back open. This can speed up print time and reduces support requirements, but is only realistically suited for devices that either have no ventilation requirements or only vent heat front-and-back.
 
 <a id="extra_support" />**extra support**  
 This setting enables the addition of an extra set of support ribs on the top and bottom of the cage, reinforcing it for heavier devices or devices that might cause cantilevering issues due to excessive depth relative to its other dimensions.  
@@ -351,7 +395,6 @@ These options are exactly the same as those in Faceplate Ventilation Options, ex
 :new: *NEW in version 0.50* :: Starting with version 0.50, CageMaker PRCG can generate a secondary rear-mounted "sub-cage" to help support longer/heavier devices from both front and rear.
 
 <a id="generate_rear_support_cage" />**generate rear support cage**  
-:new: *NEW in version 0.50*  
 When this setting is enabled, CageMaker PRCG will create a second "sub-cage" that inserts into the back side of a rack with tabs that slip into the rear of a front-mounted device cage. This essentially helps support the backside of a heavier device.  
 <img width="424" height="397" src="https://github.com/user-attachments/assets/37fd5fc0-e686-4cac-bdbc-d633b6fee2b7" /> 
 <img width="407" height="396" src="https://github.com/user-attachments/assets/95d4ace9-0790-4e1d-9262-5bd437010cea" />
@@ -360,7 +403,6 @@ When this setting is enabled, CageMaker PRCG will create a second "sub-cage" tha
 > This is intended for use with racks that have rails on both front and rear.
 
 <a id="rack_total_depth" />**rack total depth**  
-:new: *NEW in version 0.50*  
 CageMaker uses this setting to determine how long/tall a rear support "sub-cage" needs to be to attach to the front-mounted device rack. Set this value to the front-to-back measurement of the rack from its rails' mounting surfaces, outside-to-outside.  
 <img width="407" height="396" src="https://github.com/user-attachments/assets/104366d1-7ce4-4d26-8574-7f9c6a2763d8" />
 
@@ -368,7 +410,6 @@ CageMaker uses this setting to determine how long/tall a rear support "sub-cage"
 > The total length of the rear support "sub-cage" is automatically calculated based on the total rack depth and the depth of the device.
 
 <a id="rear_support_overlap" />**rear support overlap**  
-:new: *NEW in version 0.50*  
 This setting determines how much a rear support "sub-rack" will extend into the rear of a front-mounted device rack.
 
 > [!IMPORTANT]
@@ -383,19 +424,18 @@ This setting determines how much a rear support "sub-rack" will extend into the 
 Faceplates can be modified to add things like Keystone receptacles, cooling fans, and pushbuttons.
 
 <a id="centered_mod_type" />**centered mod type**  
-:new: *NEW in version 0.50*  
 Select a port, connector, or mounting point to add to the center of a cageless faceplate. Configurable grids of the same modification can be created.
 
 As of this version, the following options are available:
 * Keystone module receptacles.
-* :new: *NEW in version 0.50* :: Neutrik D-Series connector cutouts.
+* Neutrik D-Series connector cutouts.
 * Case fans of various sizes: 30mm, 40mm, 60mm, 80mm, 92mm, 120mm, and 140mm are currently supported
-* Round holes of various sizes for things like a pushbutton or panel-mount indicator light: 10mm, 12mm, 16mm, 19mm, or :new: *NEW in version 0.50* 24mm hole diameters are currently supported.
-* :new: *NEW in version 0.50* :: Fractional-DIN cutouts in 1/32- to 1/4-DIN sizes.
-* :new: *NEW in version 0.50* :: VESA-FDMI mounting hole patterns - VESA FDMI MIS-B/-C/-D/-E/-F patterns are supported.
-* :new: *NEW in version 0.50* :: IEC-60309 industrial power inlet cutouts for 16A and 32A inlets
-* :new: *NEW in version 0.50* :: IEC-C13/C14/C19/C20 panel-mount cutouts in both screw-mount and snap-in formats.
-* :new: *NEW in version 0.50* :: Up to three custom cutouts of configurable diameter for round holes or height and width for rectangular.
+* Round holes of various sizes for things like a pushbutton or panel-mount indicator light: 10mm, 12mm, 16mm, 19mm, or 24mm hole diameters are currently supported.
+* Fractional-DIN cutouts in 1/32- to 1/4-DIN sizes.
+* VESA-FDMI mounting hole patterns - VESA FDMI MIS-B/-C/-D/-E/-F patterns are supported.
+* IEC-60309 industrial power inlet cutouts for 16A and 32A inlets
+* IEC-C13/C14/C19/C20 panel-mount cutouts in both screw-mount and snap-in formats.
+* Up to three custom cutouts of configurable diameter for round holes or height and width for rectangular.
 
 > [!TIP]
 > The mod selected here will be centered both horizontally and vertically on the faceplate. When using a VESA mount mod with the intention of supporting any significant amount of weight (e.g., wall-mounting a mini-rack via VESA wallmount), it may be advisable to thicken the faceplate by increasing the [**heavy device**](#heavy_device) setting and/or enable the [**reinforce faceplate**](#reinforce_faceplate) option.
@@ -407,7 +447,6 @@ As of this version, the following options are available:
 > IEC-C13/C14/C19/C20 cutouts are sized to fit most commonly available C-series mains inlets/outlets, but some modifications may be required. By default, the cutout sizes are: 32.5x25mm for screw-mount C13/C14, 33x26mm for snap-in C13/C14, 33x25mm for screw-mount C19/C20, and 37.5x29.5mm for snap=in C19/C20.
 
 <a id="centered_mod_grid_columns" />**centered mod grid columns**  
-:new: *NEW in version 0.50*  
 Creates a grid of the selected mod - this setting determines the number of copies of the mod per column, or, how many copies across.  
 <img width="729" height="271" src="https://github.com/user-attachments/assets/180e6b3d-d5d5-41ce-8c42-8ea572956621" />
 
@@ -418,7 +457,6 @@ Creates a grid of the selected mod - this setting determines the number of copie
 > This option is only enabled if generating a cageless faceplate created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.
 
 <a id="centered_mod_grid_rows" />**centered mod grid rows**  
-:new: *NEW in version 0.50*  
 Creates a grid of the selected mod - this setting determines the number of rows of the mod, or, how many copies down.  
 <img width="729" height="271" src="https://github.com/user-attachments/assets/180e6b3d-d5d5-41ce-8c42-8ea572956621" />
 
@@ -428,23 +466,27 @@ Creates a grid of the selected mod - this setting determines the number of rows 
 > [!IMPORTANT]
 > This option is only enabled if generating a cageless faceplate created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.
 
+&nbsp;
+
+> [!IMPORTANT]
+> The right-side mod's settings are similar to the left-side mod's.
+
 <a id="mod_one_type" />**left side mod type**  
 Select a port, connector, or mounting point to add to the cage. Configurable grids of the same modification can be created.
 
 As of this version, the following options are available:
 * Keystone module receptacles.
-* :new: *NEW in version 0.50* :: Neutrik D-Series connector cutouts.
+* Neutrik D-Series connector cutouts.
 * Case fans of various sizes: 30mm, 40mm, 60mm, 80mm, 92mm, 120mm, and 140mm are currently supported.
-* Round holes of various sizes for things like a pushbutton or panel-mount indicator light: 10mm, 12mm, 16mm, 19mm, or :new: *NEW in version 0.50* 24mm hole diameters are currently supported.
-* :new: *NEW in version 0.50* :: Fractional-DIN cutouts in 1/32- to 1/4-DIN sizes.
-* :new: *NEW in version 0.50* :: VESA-FDMI mounting hole patterns - VESA FDMI MIS-B/-C/-D/-E/-F patterns are supported.
-* :new: *NEW in version 0.50* :: IEC-60309 industrial power inlet cutouts for 16A and 32A inlets
-* :new: *NEW in version 0.50* :: IEC-C13/C14/C19/C20 panel-mount cutouts in both screw-mount and snap-in formats.
-* :new: *NEW in version 0.50* :: Up to three custom cutouts of configurable diameter for round holes or height and width for rectangular.
+* Round holes of various sizes for things like a pushbutton or panel-mount indicator light: 10mm, 12mm, 16mm, 19mm, or 24mm hole diameters are currently supported.
+* Fractional-DIN cutouts in 1/32- to 1/4-DIN sizes.
+* VESA-FDMI mounting hole patterns - VESA FDMI MIS-B/-C/-D/-E/-F patterns are supported.
+* IEC-60309 industrial power inlet cutouts for 16A and 32A inlets
+* IEC-C13/C14/C19/C20 panel-mount cutouts in both screw-mount and snap-in formats.
+* Up to three custom cutouts of configurable diameter for round holes or height and width for rectangular.
 <img width="914" height="248" src="https://github.com/user-attachments/assets/e36bab2b-1eb1-4fa3-8d88-eff51c494a5c" />
 
 <a id="left_side_mod_grid_columns" />**left side mod grid columns**  
-:new: *NEW in version 0.50*  
 Creates a grid of the selected mod - this setting determines the number of copies of the mod per column, or, how many copies across.
 
 > [!IMPORTANT]
@@ -454,7 +496,6 @@ Creates a grid of the selected mod - this setting determines the number of copie
 > This option is only enabled if generating a cageless faceplate created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.
 
 <a id="left_side_mod_grid_rows" />**left side mod grid rows**  
-:new: *NEW in version 0.50*  
 Creates a grid of the selected mod - this setting determines the number of rows of the mod, or, how many copies down.
 
 > [!IMPORTANT]
@@ -463,9 +504,15 @@ Creates a grid of the selected mod - this setting determines the number of rows 
 > [!IMPORTANT]
 > This option is only enabled if generating a cageless faceplate created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.
 
-<a id="left_side_mod_offset" />**left side mod offset**  
-Sets the horizontal position for the port, connector, or mounting point, relative to the center of the faceplate. If this is left at zero, CageMaker PRCG will attempt to place it automatically to one side of the cage if there is sufficient room to do so. - WARNING: When using this option and/or the right-side mod along with a centered mod on a cageless faceplate, the horizontal offset has to be manually set or the right side mod will overwrite the left.  
+<a id="left_side_mod_horizontal_offset" />**left side mod horizontal offset**  
+:new: *NEW in version 0.60* :: Sets the horizontal position for the port, connector, or mounting point, relative to the horizontal center of the faceplate. If this is left at zero, CageMaker PRCG will attempt to place it automatically to one side of the cage if there is sufficient room to do so. - WARNING: When using this option and/or the right-side mod along with a centered mod on a cageless faceplate, the horizontal offset has to be manually set or the right side mod will overwrite the left.  
 <img width="407" height="221" src="https://github.com/user-attachments/assets/8a2bb9e2-9034-4b8b-b98d-d88190c413d5" />
+
+<a id="left_side_mod_vertical_offset" />**left side mod vertical offset**  
+:new: *NEW in version 0.60* :: Sets the vertical position for the port, connector, or mounting point, relative to the vertical center of the faceplate.
+
+> [!IMPORTANT]
+> Horizontal and vertical offset settings for modifications also apply to grids of modifications, in which case the center of the grid is the point about which the grid will be offset. If an offset will push one or more modifications in a grid off the edge of the faceplate or into an area reserved for mouinting space, CageMaker PRCG will disable the grid entirely and display an error warning.
 
 &nbsp;
 
@@ -479,27 +526,35 @@ Sets the horizontal position for the port, connector, or mounting point, relativ
 
 ### Custom Cutout Options
 
-:new: *NEW in version 0.50* :: Starting with version 0.50, up to three user-defined cutouts can be chosen as faceplate modifications. These cutouts can be round or rectangular, and can be placed as a repeating grid of up to twelve wide by four rows tall.  
+Starting with version 0.50, up to three user-defined cutouts can be chosen as faceplate modifications. These cutouts can be round or rectangular, and can be placed as a repeating grid of up to twelve wide by four rows tall.  
 <img width="478" height="278" src="https://github.com/user-attachments/assets/99ebbb63-b074-4502-aaa0-9ec11b56d882" />
 
 <a id="custom_cutout_a_shape" />**custom cutout a shape**  
-:new: *NEW in version 0.50*  
 Chooses the shape of custom cutout A, as either round or rectangular.
 
 <a id="custom_cutout_a_diameter_height" />**custom cutout a diameter height**  
-:new: *NEW in version 0.50*  
 Sets the diameter if round, or height if rectangular, of custom cutout A.
 
 <a id="custom_cutout_a_width" />**custom cutout a width**  
-:new: *NEW in version 0.50*  
 Sets the width if rectangular of custom cutout A. This setting is ignored if custom cutout A is round.
 
+<a id="custom_cutout_a_horizontal_padding" />**custom cutout a horizontal padding**  
+:new: *NEW in version 0.60* :: By default, a custom cutout has a 4mm wide perimeter added to solidify any faceplate ventilation grids that might be present. This setting adds a padding distance to expand the gaps between horizontally adjacent cutouts in a grid, which can be useful for connectors/receptacles that require space that is wider than they are tall.
+
+<a id="custom_cutout_a_vertical_padding" />**custom cutout a vertical padding**  
+:new: *NEW in version 0.60* :: By default, a custom cutout has a 4mm wide perimeter added to solidify any faceplate ventilation grids that might be present. This setting adds a padding distance to expand the gaps between vertically adjacent cutouts in a grid, which can be useful for connectors/receptacles that require space that is taller than they are wide.
+
 <a id="custom_cutout_a_corner_radius" />**custom cutout a corner radius**  
-:new: *NEW in version 0.50*  
 Sets the corner radius for rounded corners of custom cutout A when using a rectangular cutout. Set this to zero to disable corner rounding. This setting is ignored if custom cutout A is round.
 
 > [!IMPORTANT]
 > Corner radius is restricted to just under half of the shorter of the length and height dimensions of the rectangular cutout's size. Increasing the value past that point will have no effect.
+
+<a id="custom_cutout_a_snap_in_recess" />**custom cutout a snap in recess**  
+:new: *NEW in version 0.60* :: When this setting is enabled, a 3mm wide recess is removed around the actual custom cutout, which reduces the panel thickness inside the recessaed area to approximately 2mm. This allows for the use of snap-in connectors/receptacles, which often require thinner panels into which to mount.
+
+> [!IMPORTANT]
+> Enabling this option will increase the size of the cutout and add 6mm to its perimeter space reservation.
 
 &nbsp;
 
@@ -507,7 +562,7 @@ Sets the corner radius for rounded corners of custom cutout A when using a recta
 > In order to enable a custom cutout, it must be selected as a [faceplate modification](#Additional_Faceplate_Modifications).
 
 > [!IMPORTANT]
-> A 4mm square outer perimiter is added to the cutout in order to create solid fill on ventilated faceplates. This will add an 8mm space between adjacent copies of the cutout when placed in a grid.
+> A 4mm square outer perimiter is added to the cutout in order to create solid fill on ventilated faceplates. This will add an 8mm space between adjacent copies of the cutout when placed in a grid. Increasing horizontal/vertical padding settings will increase that space accordingly.
 
 > [!IMPORTANT]
 > The options for custom cutouts B and C are similar to those for custom cutout A.
