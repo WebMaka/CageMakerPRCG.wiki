@@ -240,7 +240,6 @@ CageMaker PRCG can generate faceplates without a cage to hold a device, which is
 :new: *NEW in version 0.60* :: Reduces a cageless faceplate to a 3D object for export. (OpenSCAD can export 2D objects to SVG, DXF, PDF, and CSG.) Ideal for creating a 2D pattern for engraving or laser-cutting.  
 <img width="661" height="196" src="https://github.com/user-attachments/assets/cdd2a441-cafc-4d94-9a47-b4ceece4a31c" />
 
-
 > [!NOTE]
 > This option can only be enabled when [**faceplate only**](#faceplate_only) option is set to generate a cageless faceplate. After rendering a completed faceplate with this option eabled, use File menu > Export to export the resulting faceplate to a 2D-file format.
 
@@ -285,36 +284,30 @@ When this setting is enabled, CageMaker PRCG will generate a 1mm "lip" around th
 
 ### Faceplate Ventilation Options
 
-:new: *NEW in version 0.50* :: Starting with version 0.50, the faceplates of cages can optionally be ventilated. These settings also apply for cageless faceplates created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.
+Starting with version 0.50, the faceplates of cages can optionally be ventilated. These settings also apply for cageless faceplates created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.
 
 > [!NOTE]
-> :new: *NEW in version 0.50* :: The cages themselves also support ventilation grids on their top/bottom and/or sides, and these are adjustable independantly using basically the same sorts of controls as shown here.
+> The cages themselves also support ventilation grids on their top/bottom and/or sides, and these are adjustable independantly using basically the same sorts of controls as shown here.
 
 <a id="faceplate_vent_hole_pattern" />**faceplate vent hole pattern**  
-:new: *NEW in version 0.50*  
 This setting replaces the bulk of the faceplate with a ventilation grid of the selected pattern. The cage and any faceplate modifications will replace or remove portions of this grid as required.
 <img width="1106" height="259" src="https://github.com/user-attachments/assets/3e31c47e-41e5-4052-afe5-6f0547ae623f" />
 
 <a id="faceplate_vent_position" />**faceplate vent position**  
-:new: *NEW in version 0.50*  
 This setting replaces determines how much of the faceplate will be replaced with a ventilation grid. When set to anything other than the full faceplate, the grid will only appear in the selected regions relative to the cage proper and will be solid faceplate without any ventilation everywhere else, which may be useful for retaining structural integrity and weight capacity while also allowing more localized ventilation.  
 <img width="605" height="260" src="https://github.com/user-attachments/assets/bd8ec4ba-5393-4c99-a1cb-419515796016" />
 
 <a id="faceplate_vent_hole_size" />**faceplate vent hole size**  
-:new: *NEW in version 0.50*  
 This setting sets the size of the holes of the ventilation grid. Although the measurement is in mm, what precisely is measured will vary by the grid pattern, so while this will be the actual hole diameter for hole grids, it will be the major width across openings for hexagonal grids, triangle height for triangle grinds, and so on.
 
 <a id="faceplate_vent_wall_thickness" />**faceplate vent wall thickness**  
-:new: *NEW in version 0.50*  
 This setting sets the size of the solid portions between the holes of the ventilation grid. Higher values provide thicker walls but reduce the effective open area of the grid.
 
 <a id="faceplate_vent_grid_horizontal_offset" />**faceplate vent grid horizontal offset**  
 <a id="faceplate_vent_grid_vertical_offset" />**faceplate vent grid vertical offset**  
-:new: *NEW in version 0.50*  
 These settings change the offset of the ventilation grid in each axis. By default, ventilation grids are centered on the faceplate, and these shift that center point.
 
 <a id="faceplate_vent_grid_angle" />**faceplate vent grid angle**  
-:new: *NEW in version 0.50*  
 This setting changes the angle of the ventilation grid.  
 <img width="772" height="259" src="https://github.com/user-attachments/assets/3fa5223f-f1c9-44da-a005-f5c130f0127f" />
 
@@ -353,7 +346,6 @@ When enabled, the sides of the cage are generated as solid walls instead of bein
 <img width="384" height="314" src="https://github.com/user-attachments/assets/95301673-0098-4d2e-8dcf-b0e6edbe577e" />
 
 <a id="make_top_solid" />**make top solid**  
-:new: *NEW in version 0.50*  
 When enabled, the top of the cage is generated as a solid wall instead of being open for ventilation.  
 <img width="426" height="368" src="https://github.com/user-attachments/assets/309fcb78-4edf-4d6e-aaae-e5335e0f6301" />
 
@@ -368,7 +360,7 @@ This setting enables the addition of an extra set of support ribs on the top and
 
 ### Cage TOP and BOTTOM Ventilation Options
 
-:new: *NEW in version 0.50* :: Starting with version 0.50, the open ventilation areas of cages can optionally be replaced with a configurable ventilation grid. These settings do not apply for cageless faceplates created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.  
+Starting with version 0.50, the open ventilation areas of cages can optionally be replaced with a configurable ventilation grid. These settings do not apply for cageless faceplates created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.  
 <img width="596" height="261" src="https://github.com/user-attachments/assets/0ced669f-a4de-4d16-b000-ae61e8342f67" />
 
 > [!IMPORTANT]
@@ -380,7 +372,7 @@ These options are exactly the same as those in Faceplate Ventilation Options, ex
 
 ### Cage LEFT and RIGHT SIDES Ventilation Options
 
-:new: *NEW in version 0.50* :: Starting with version 0.50, the open ventilation areas of cages can optionally be replaced with a configurable ventilation grid. These settings do not apply for cageless faceplates created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.  
+Starting with version 0.50, the open ventilation areas of cages can optionally be replaced with a configurable ventilation grid. These settings do not apply for cageless faceplates created by setting the [**faceplate only**](#faceplate_only) option to a fixed height.  
 <img width="596" height="261" src="https://github.com/user-attachments/assets/0ced669f-a4de-4d16-b000-ae61e8342f67" />
 
 > [!IMPORTANT]
@@ -392,7 +384,7 @@ These options are exactly the same as those in Faceplate Ventilation Options, ex
 
 ### Rear Support Options
 
-:new: *NEW in version 0.50* :: Starting with version 0.50, CageMaker PRCG can generate a secondary rear-mounted "sub-cage" to help support longer/heavier devices from both front and rear.
+Starting with version 0.50, CageMaker PRCG can generate a secondary rear-mounted "sub-cage" to help support longer/heavier devices from both front and rear.
 
 <a id="generate_rear_support_cage" />**generate rear support cage**  
 When this setting is enabled, CageMaker PRCG will create a second "sub-cage" that inserts into the back side of a rack with tabs that slip into the rear of a front-mounted device cage. This essentially helps support the backside of a heavier device.  
