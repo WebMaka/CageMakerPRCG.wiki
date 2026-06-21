@@ -4,6 +4,29 @@ _[Back to Cagemaker PRCG (Parametric Rack Cage Generator) Wiki - Home](Home)_
 
 _**Version and Revision History**_
 
+ 0.60 - 21 Jun 2026
+ 
+   - Added the option to select popular devices from a list and preconfigured
+     dimensions for the cage for the selected device.
+   - Added an option to reduce a custom faceplate without a cage to a flat/2D
+     object for export as a flat object for cutting or engraving. (Requested by
+     Reddit user "wirehead")
+   - Reduced support_cage_base_size default from 14 to 12. This will allow up to 
+     32mm tall cages to fit in a single unit of height.
+   - Added recess option for snap-in receptacles to custom cutouts, which adds a 
+     3mm wide recess and reduces panel depth to 2mm for the ears of a snap-include
+     receptacle to grab.
+   - Added horizontal and vertical spacing controls to custom cutouts, to increase
+     spacing in grids.
+   - Added an option to modify the geometry of the generated cage, which allows for
+     reducing the size of the cage's structure for lighter devices.
+   - Added vertical offset option to left and right faceplate modifications.
+     (Requested by Thingiverse user "ztilleto")
+   - Fixed an edge-case bug where extremely low values for "support_cage_base_size"
+     would cause the cage to detach from the faceplate.
+   - Fixed an edge-case bug with the cage ventilation code that would generate
+     undersized grids with broken segments.
+
  0.50 - 15 Apr 2026
 
    - Added the capability to replace most of the faceplate with a grid of holes
