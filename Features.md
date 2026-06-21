@@ -19,7 +19,7 @@ _**Features**_
 
 ### Durable Rack-Mounting For Smaller But Heavier Equipment
 
-* Plus-profile corner-support structure for maximum rigidity with minimal material consumption.
+* Adjustable plus-profile corner-support structure for maximum rigidity with minimal material consumption.
 * Supports devices up to 5Kg or 11 lbs. per complete cage.
 * Defaults to 4mm thickness for all flat surfaces, but this can be increased to 5mm or 6mm for greater stiffness and better support for heavier gear.
 * Optionally add faceplate reinforcing to reduce twisting/cantilevering.
@@ -45,7 +45,7 @@ _**Features**_
   * IEC AC Mains sockets and outlets - C13/C14 and C19/C20 - in both screw-mount and snap-in formats.
   * Up to three custom cutouts of configurable diameter for round holes or height and width with optional corner rounding for rectangular.
 * Faceplate modifications can be placed into a grid of up to 12 columns by 4 rows, space permitting.
-* Faceplate modifications can be automatically centered between the device(s) and the edge of safe mounting area, or manually moved. Modifications are automatically centered vertically.
+* Faceplate modifications can be automatically centered between the device(s) and the edge of safe mounting area, or manually moved. Centered modifications are automatically centered vertically, and side modifications can be shifted from centerlines.
 * Can generate a faceplate without a cage proper, with selected modifications or as a blank.
 * Optionally add a 1mm retention "lip" on the front of the cage to help retain the device, which is recessed into the cage by 1mm to compensate.
 * Selectable hardware for bolt-together and split cages - both metric (M3 through M6) and US-standard/imperial (4-40 through 1/4-20) hardware are supported, including both clearance and threaded hole diameters as well as common heat-set insert sizes by their thread pitch and mounting hole diameters.
@@ -68,6 +68,7 @@ _**Features**_
   * Up to three custom cutouts of configurable diameter for round holes or height and width for rectangular.
 * Left and right side modifications from cage generation can also be placed on a custom cageless faceplate - three different mods can be used at one time.
 * Faceplate modifications can be placed into an array or grid of up to 12 columns by 4 rows, space permitting.
+* Faceplates can be generated as flat 2D objects for export - perfect for engraving or laser-cutting a customized faceplate.
 
 ### Wide Printer Support, Including Small-Format
 
@@ -78,6 +79,7 @@ _**Features**_
 
 ### Making Cage Design Easier Without Requiring CAD Expertise
 
+* Includes presets for a number of popular devices - simply pick a device from a list to get a ready-to-render design for a 10" rack without requiring any further action. Pick, render, export, slice, print, install into the rack.
 * Includes built-in "ruler" for easier layout. The ruler function automatically switches off when rendering a completed cage for printing.
 * Ruler feature provides a "top" indicator as well as the unit height of the generated cage.
 * Automatically marks estimated print height for the Z-axis when the ruler is enabled.
